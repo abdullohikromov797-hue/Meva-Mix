@@ -1,1349 +1,919 @@
-<!DOCTYPE html>
-<html lang="uz">
+```
+<meta charset="UTF-8">
 
-<head>
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
 
-    <meta charset="UTF-8">
+<title>Meva Mix 🍉</title>
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+<link
+    rel="stylesheet"
+    href="style.css"
+>
+```
 
-    <title>Meva Mix 🍓</title>
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
-</head>
-
-
-<body>
+```
+<div class="logo">
+    Meva <span>Mix</span> 🍉
+</div>
 
 
-<!-- ========================================
-     HEADER
-======================================== -->
+<nav>
 
-<header class="header" id="bosh">
+    <a href="#bosh">Bosh sahifa</a>
 
-    <div class="logo">
-        Meva <span>Mix</span> 🍓
-    </div>
+    <a href="#mevalar">Mevalar</a>
 
+    <a href="#biz-haqimizda">
+        Biz haqimizda
+    </a>
 
-    <nav>
+    <a href="#promo">
+        Promokod
+    </a>
 
-        <a href="#bosh">
-            Bosh sahifa
-        </a>
-
-        <a href="#mevalar">
-            Mevalar
-        </a>
-
-        <a href="#savatlar">
-            Savatlar
-        </a>
-
-        <a href="#biz-haqimizda">
-            Biz haqimizda
-        </a>
-
-        <a href="#promo">
-            Promokod
-        </a>
-
-    </nav>
+</nav>
 
 
-    <div class="header-actions">
+<button
+    class="nav-button"
+    onclick="toggleCart()"
+>
+    🛒 Savatcha
+</button>
+```
+
+
+
+```
+<div class="hero-text">
+
+    <span class="hero-small">
+        TABIIY • YANGI • MAZALI
+    </span>
+
+
+    <h1>
+
+        Har kuni
+        <span>yangi meva.</span>
+
+    </h1>
+
+
+    <p>
+
+        Meva Mix — eng sara va yangi
+        mevalarni bir joyga jamlagan
+        zamonaviy meva do‘koni.
+
+        Mazali, tabiiy va sifatli
+        mevalar siz uchun.
+
+    </p>
+
+
+    <div class="hero-buttons">
+
+        <button
+            class="main-button"
+            onclick="showFruits()"
+        >
+
+            Mevalarni ko‘rish 🍉
+
+        </button>
+
 
         <a
-            href="tel:+998909627474"
-            class="phone-link"
+            href="#biz-haqimizda"
+            class="second-button"
         >
-            📞 +998 90 962 74 74
+
+            Biz haqimizda →
+
         </a>
 
-
-        <button
-            class="nav-button"
-            onclick="toggleCart()"
-        >
-            🛒 Savatcha
-        </button>
-
     </div>
 
-</header>
+</div>
 
 
 
-<!-- ========================================
-     HERO
-======================================== -->
+<!-- HERO IMAGE -->
 
-<section class="hero">
+<div class="hero-visual">
 
-    <div class="hero-text">
+    <div class="hero-circle"></div>
 
-        <span class="hero-small">
-            TABIIY • YANGI • MAZALI
-        </span>
 
-
-        <h1>
-            Har kuni
-            <span>yangi meva.</span>
-        </h1>
-
-
-        <p>
-            Meva Mix — eng sara va yangi
-            mevalarni bir joyga jamlagan
-            zamonaviy meva do‘koni.
-
-            Mazali, tabiiy va sifatli
-            mahsulotlar siz uchun.
-        </p>
-
-
-        <div class="hero-buttons">
-
-            <button
-                class="main-button"
-                onclick="showFruits()"
-            >
-                Mevalarni ko‘rish 🍓
-            </button>
-
-
-            <a
-                href="#savatlar"
-                class="second-button"
-            >
-                Savatlarni ko‘rish →
-            </a>
-
-        </div>
-
-
-        <div class="hero-phone">
-
-            📞 Buyurtma:
-
-            <a href="tel:+998909627474">
-                +998 90 962 74 74
-            </a>
-
-        </div>
-
-    </div>
-
-
-
-    <div class="hero-visual">
-
-        <div class="hero-circle"></div>
-
-
-        <div class="hero-main-fruit">
-
-            <img
-                class="hero-fruit"
-                src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=900&q=85"
-                alt="Yangi mevalar"
-            >
-
-        </div>
-
-
-        <div class="mini-fruit mini-one">
-            🍓
-        </div>
-
-
-        <div class="mini-fruit mini-two">
-            🍊
-        </div>
-
-
-        <div class="mini-fruit mini-three">
-            🍌
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ========================================
-     STATISTICS
-======================================== -->
-
-<section class="stats">
-
-    <div class="stat">
-
-        <strong>
-            100%
-        </strong>
-
-        <span>
-            Tabiiy mahsulot
-        </span>
-
-    </div>
-
-
-    <div class="stat">
-
-        <strong>
-            20+
-        </strong>
-
-        <span>
-            Meva turi
-        </span>
-
-    </div>
-
-
-    <div class="stat">
-
-        <strong>
-            5K+
-        </strong>
-
-        <span>
-            Mamnun mijoz
-        </span>
-
-    </div>
-
-
-    <div class="stat">
-
-        <strong>
-            24/7
-        </strong>
-
-        <span>
-            Xizmat
-        </span>
-
-    </div>
-
-</section>
-
-
-
-<!-- ========================================
-     MEVALAR
-======================================== -->
-
-<section
-    class="section fruits-section"
-    id="mevalar"
->
-
-    <div class="section-heading">
-
-        <div>
-
-            <small>
-                BIZNING MEVALAR
-            </small>
-
-
-            <h2>
-                Eng yangi
-                <span>mevalar.</span>
-            </h2>
-
-        </div>
-
-
-        <button onclick="showFruits()">
-            Barchasini ko‘rish →
-        </button>
-
-    </div>
-
-
-
-    <!-- SEARCH -->
-
-    <div class="fruit-tools">
-
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="🔍 Meva qidiring..."
-            oninput="searchFruits()"
-        >
-
-
-        <button
-            class="category active"
-            onclick="filterFruits('all', this)"
-        >
-            Barchasi
-        </button>
-
-
-        <button
-            class="category"
-            onclick="filterFruits('tropik', this)"
-        >
-            🥭 Tropik
-        </button>
-
-
-        <button
-            class="category"
-            onclick="filterFruits('rezavor', this)"
-        >
-            🍓 Rezavor
-        </button>
-
-
-        <button
-            class="category"
-            onclick="filterFruits('klassik', this)"
-        >
-            🍎 Klassik
-        </button>
-
-    </div>
-
-
-
-    <!-- FRUIT GRID -->
-
-    <div class="fruit-grid">
-
-
-        <!-- OLMA -->
-
-        <article
-            class="fruit-item"
-            data-name="Qizil olma"
-            data-category="klassik"
-        >
-
-            <div class="fruit-image">
-
-                <img
-                    src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=900&q=85"
-                    alt="Qizil olma"
-                >
-
-            </div>
-
-
-            <div class="fruit-info">
-
-                <span class="fruit-tag">
-                    KLASSIK
-                </span>
-
-
-                <h3>
-                    Qizil olma 🍎
-                </h3>
-
-
-                <p>
-                    Shirali va mazali yangi
-                    qizil olma.
-                </p>
-
-
-                <strong>
-                    25 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Qizil olma')"
-                >
-                    🛒 Savatchaga qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- BANAN -->
-
-        <article
-            class="fruit-item"
-            data-name="Banan"
-            data-category="tropik"
-        >
-
-            <div class="fruit-image">
-
-                <img
-                    src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=900&q=85"
-                    alt="Banan"
-                >
-
-            </div>
-
-
-            <div class="fruit-info">
-
-                <span class="fruit-tag">
-                    TROPIK
-                </span>
-
-
-                <h3>
-                    Banan 🍌
-                </h3>
-
-
-                <p>
-                    Yumshoq, shirin va
-                    mazali banan.
-                </p>
-
-
-                <strong>
-                    35 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Banan')"
-                >
-                    🛒 Savatchaga qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- APELSIN -->
-
-        <article
-            class="fruit-item"
-            data-name="Apelsin"
-            data-category="klassik"
-        >
-
-            <div class="fruit-image">
-
-                <img
-                    src="https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=900&q=85"
-                    alt="Apelsin"
-                >
-
-            </div>
-
-
-            <div class="fruit-info">
-
-                <span class="fruit-tag">
-                    KLASSIK
-                </span>
-
-
-                <h3>
-                    Apelsin 🍊
-                </h3>
-
-
-                <p>
-                    Vitaminlarga boy,
-                    suvli apelsin.
-                </p>
-
-
-                <strong>
-                    30 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Apelsin')"
-                >
-                    🛒 Savatchaga qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- QULUPNAY -->
-
-        <article
-            class="fruit-item"
-            data-name="Qulupnay"
-            data-category="rezavor"
-        >
-
-            <div class="fruit-image">
-
-                <img
-                    src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=900&q=85"
-                    alt="Qulupnay"
-                >
-
-            </div>
-
-
-            <div class="fruit-info">
-
-                <span class="fruit-tag">
-                    REZAVOR
-                </span>
-
-
-                <h3>
-                    Qulupnay 🍓
-                </h3>
-
-
-                <p>
-                    Xushbo‘y va shirin
-                    yangi qulupnay.
-                </p>
-
-
-                <strong>
-                    45 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Qulupnay')"
-                >
-                    🛒 Savatchaga qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- UZUM -->
-
-        <article
-            class="fruit-item"
-            data-name="Uzum"
-            data-category="rezavor"
-        >
-
-            <div class="fruit-image">
-
-                <img
-                    src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=900&q=85"
-                    alt="Uzum"
-                >
-
-            </div>
-
-
-            <div class="fruit-info">
-
-                <span class="fruit-tag">
-                    REZAVOR
-                </span>
-
-
-                <h3>
-                    Uzum 🍇
-                </h3>
-
-
-                <p>
-                    Shirin va shirali
-                    uzum donalari.
-                </p>
-
-
-                <strong>
-                    40 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Uzum')"
-                >
-                    🛒 Savatchaga qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- MANGO -->
-
-        <article
-            class="fruit-item"
-            data-name="Mango"
-            data-category="tropik"
-        >
-
-            <div class="fruit-image">
-
-                <img
-                    src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=900&q=85"
-                    alt="Mango"
-                >
-
-            </div>
-
-
-            <div class="fruit-info">
-
-                <span class="fruit-tag">
-                    TROPIK
-                </span>
-
-
-                <h3>
-                    Mango 🥭
-                </h3>
-
-
-                <p>
-                    Yumshoq va shirin
-                    tropik mango.
-                </p>
-
-
-                <strong>
-                    55 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Mango')"
-                >
-                    🛒 Savatchaga qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-    </div>
-
-</section>
-
-
-
-<!-- ========================================
-     SAVATLAR
-======================================== -->
-
-<section
-    class="section baskets-section"
-    id="savatlar"
->
-
-    <div class="section-heading">
-
-        <div>
-
-            <small>
-                MEVA MIX COLLECTION
-            </small>
-
-
-            <h2>
-                Maxsus
-                <span>savatlar.</span>
-            </h2>
-
-        </div>
-
-    </div>
-
-
-
-    <div class="basket-grid">
-
-
-        <!-- PREMIUM MEVA -->
-
-        <article class="basket-card">
-
-            <div class="basket-icon">
-                🍎🍓🍇
-            </div>
-
-
-            <span class="basket-tag">
-                PREMIUM MEVA
-            </span>
-
-
-            <h3>
-                Premium Meva Savati
-            </h3>
-
-
-            <p>
-                Eng sara va yangi
-                mevalardan tayyorlangan
-                premium savat.
-            </p>
-
-
-            <div class="basket-contents">
-
-                <strong>
-                    Ichida:
-                </strong>
-
-                <span>🍎 Qizil olma</span>
-                <span>🍌 Banan</span>
-                <span>🍊 Apelsin</span>
-                <span>🍓 Qulupnay</span>
-                <span>🍇 Uzum</span>
-
-            </div>
-
-
-            <div class="basket-bottom">
-
-                <strong>
-                    249 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Premium Meva Savati')"
-                >
-                    🛒 Qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- SHIRINLIK -->
-
-        <article class="basket-card">
-
-            <div class="basket-icon">
-                🍫🍬🍪
-            </div>
-
-
-            <span class="basket-tag">
-                SHIRINLIK
-            </span>
-
-
-            <h3>
-                Shirinlik Savati
-            </h3>
-
-
-            <p>
-                Mazali shokolad,
-                konfet va turli
-                shirinliklar to‘plami.
-            </p>
-
-
-            <div class="basket-contents">
-
-                <strong>
-                    Ichida:
-                </strong>
-
-                <span>🍫 Shokolad</span>
-                <span>🍬 Konfet</span>
-                <span>🍪 Pechenye</span>
-                <span>🧇 Vafli</span>
-                <span>🧁 Mini shirinlik</span>
-
-            </div>
-
-
-            <div class="basket-bottom">
-
-                <strong>
-                    299 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Shirinlik Savati')"
-                >
-                    🛒 Qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- SOVG'A -->
-
-        <article class="basket-card">
-
-            <div class="basket-icon">
-                🎁🍓🍫
-            </div>
-
-
-            <span class="basket-tag">
-                SOVG‘A
-            </span>
-
-
-            <h3>
-                Sovg‘a Savati
-            </h3>
-
-
-            <p>
-                Yaqinlaringiz uchun
-                maxsus tayyorlangan
-                chiroyli sovg‘a.
-            </p>
-
-
-            <div class="basket-contents">
-
-                <strong>
-                    Ichida:
-                </strong>
-
-                <span>🍓 Qulupnay</span>
-                <span>🍇 Uzum</span>
-                <span>🍎 Olma</span>
-                <span>🍫 Shokolad</span>
-                <span>🍬 Konfet</span>
-
-            </div>
-
-
-            <div class="basket-bottom">
-
-                <strong>
-                    399 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Sovg‘a Savati')"
-                >
-                    🛒 Qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- PREMIUM MIX -->
-
-        <article class="basket-card">
-
-            <div class="basket-icon">
-                🥜🍓🍫
-            </div>
-
-
-            <span class="basket-tag">
-                PREMIUM MIX
-            </span>
-
-
-            <h3>
-                Premium Mix Savati
-            </h3>
-
-
-            <p>
-                Meva, yong‘oq va
-                shirinliklarning
-                maxsus premium aralashmasi.
-            </p>
-
-
-            <div class="basket-contents">
-
-                <strong>
-                    Ichida:
-                </strong>
-
-                <span>🍓 Qulupnay</span>
-                <span>🥭 Mango</span>
-                <span>🥜 Bodom</span>
-                <span>🌰 Funduk</span>
-                <span>🍫 Shokolad</span>
-
-            </div>
-
-
-            <div class="basket-bottom">
-
-                <strong>
-                    449 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Premium Mix Savati')"
-                >
-                    🛒 Qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- BAYRAM -->
-
-        <article class="basket-card">
-
-            <div class="basket-icon">
-                🎉🍉🍫
-            </div>
-
-
-            <span class="basket-tag">
-                BAYRAM
-            </span>
-
-
-            <h3>
-                Bayram Savati
-            </h3>
-
-
-            <p>
-                Bayram dasturxoni uchun
-                meva, shirinlik va
-                ichimliklar jamlanmasi.
-            </p>
-
-
-            <div class="basket-contents">
-
-                <strong>
-                    Ichida:
-                </strong>
-
-                <span>🍎 Mevalar</span>
-                <span>🍇 Uzum</span>
-                <span>🍫 Shokolad</span>
-                <span>🍪 Pechenye</span>
-                <span>🧃 Sharbat</span>
-
-            </div>
-
-
-            <div class="basket-bottom">
-
-                <strong>
-                    499 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Bayram Savati')"
-                >
-                    🛒 Qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-
-
-        <!-- LUXURY -->
-
-        <article class="basket-card premium-card">
-
-            <div class="basket-icon">
-                👑🎁🍓
-            </div>
-
-
-            <span class="basket-tag">
-                LUXURY
-            </span>
-
-
-            <h3>
-                Luxury Gift Box
-            </h3>
-
-
-            <p>
-                Eng qimmatli sovg‘alar
-                uchun maxsus premium
-                Meva Mix to‘plami.
-            </p>
-
-
-            <div class="basket-contents">
-
-                <strong>
-                    Ichida:
-                </strong>
-
-                <span>🥭 Mango</span>
-                <span>🍓 Qulupnay</span>
-                <span>🍇 Premium uzum</span>
-                <span>🥜 Premium yong‘oq</span>
-                <span>🍫 Premium shokolad</span>
-
-            </div>
-
-
-            <div class="basket-bottom">
-
-                <strong>
-                    699 000 so‘m
-                </strong>
-
-
-                <button
-                    onclick="addToCart('Luxury Gift Box')"
-                >
-                    🛒 Qo‘shish
-                </button>
-
-            </div>
-
-        </article>
-
-    </div>
-
-</section>
-
-
-
-<!-- ========================================
-     BIZ HAQIMIZDA
-======================================== -->
-
-<section
-    class="section about-section"
-    id="biz-haqimizda"
->
-
-    <div class="about-visual">
+    <div class="hero-main-fruit">
 
         <img
-            src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=1000&q=85"
+            class="hero-fruit"
+            src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=900&q=85"
             alt="Yangi mevalar"
         >
 
     </div>
 
 
-    <div class="about-text">
+    <div class="mini-fruit mini-one">
+        🍓
+    </div>
+
+
+    <div class="mini-fruit mini-two">
+        🍊
+    </div>
+
+
+    <div class="mini-fruit mini-three">
+        🍌
+    </div>
+
+</div>
+```
+
+
+
+```
+<div class="stat">
+
+    <strong>100%</strong>
+
+    <span>
+        Tabiiy mahsulot
+    </span>
+
+</div>
+
+
+<div class="stat">
+
+    <strong>20+</strong>
+
+    <span>
+        Meva turi
+    </span>
+
+</div>
+
+
+<div class="stat">
+
+    <strong>5K+</strong>
+
+    <span>
+        Mamnun mijoz
+    </span>
+
+</div>
+
+
+<div class="stat">
+
+    <strong>24/7</strong>
+
+    <span>
+        Xizmat
+    </span>
+
+</div>
+```
+
+
+
+```
+<div class="section-heading">
+
+    <div>
 
         <small>
-            MEVA MIX HAQIDA
+            BIZNING MEVALAR
         </small>
 
 
         <h2>
-            Meva tanlash
-            <span>
-                endi oson.
-            </span>
+            Eng yangi
+            <span>mevalar.</span>
         </h2>
-
-
-        <p>
-            Biz har kuni eng sifatli
-            va yangi mevalarni tanlab,
-            sizga yetkazishga harakat
-            qilamiz.
-
-            Meva Mix bilan foydali,
-            mazali va chiroyli tanlov
-            qiling.
-        </p>
-
-
-        <div class="about-list">
-
-            <div>
-                🍎 Yangi mevalar
-            </div>
-
-            <div>
-                🌱 Tabiiy mahsulot
-            </div>
-
-            <div>
-                🎁 Premium savatlar
-            </div>
-
-            <div>
-                🚚 Tez xizmat
-            </div>
-
-            <div>
-                ❤️ Sifat kafolati
-            </div>
-
-        </div>
 
     </div>
 
-</section>
+
+    <button
+        onclick="showFruits()"
+    >
+
+        Barchasini ko‘rish →
+
+    </button>
+
+</div>
 
 
 
-<!-- ========================================
-     PROMOKOD
-======================================== -->
+<!-- SEARCH -->
 
-<section
-    class="section promo-section"
-    id="promo"
->
+<div class="fruit-tools">
 
-    <div class="promo-content">
 
-        <div class="promo-icon">
-            🎁
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Meva qidiring..."
+        oninput="searchFruits()"
+    >
+
+
+    <button
+        class="category active"
+        onclick="
+            filterFruits(
+                'all',
+                this
+            )
+        "
+    >
+
+        Barchasi
+
+    </button>
+
+
+    <button
+        class="category"
+        onclick="
+            filterFruits(
+                'tropik',
+                this
+            )
+        "
+    >
+
+        🥭 Tropik
+
+    </button>
+
+
+    <button
+        class="category"
+        onclick="
+            filterFruits(
+                'rezavor',
+                this
+            )
+        "
+    >
+
+        🍓 Rezavor
+
+    </button>
+
+
+    <button
+        class="category"
+        onclick="
+            filterFruits(
+                'klassik',
+                this
+            )
+        "
+    >
+
+        🍎 Klassik
+
+    </button>
+
+</div>
+
+
+
+<!-- ==================================
+     FRUIT GRID
+================================== -->
+
+<div class="fruit-grid">
+
+
+
+    <!-- OLMA -->
+
+    <article
+        class="fruit-item"
+        data-name="Qizil olma"
+        data-category="klassik"
+    >
+
+        <div class="fruit-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=900&q=85"
+                alt="Qizil olma"
+            >
+
         </div>
 
 
-        <small>
-            MAXSUS TAKLIF
-        </small>
+        <div class="fruit-info">
 
-
-        <h2>
-            10% chegirma
-            <span>
-                oling!
+            <span class="fruit-tag">
+                KLASSIK
             </span>
-        </h2>
 
 
-        <p>
-            Promokodni kiriting va
-            buyurtmangiz uchun
-            10% chegirmaga ega bo‘ling.
-        </p>
+            <h3>
+                Qizil olma 🍎
+            </h3>
 
 
-        <div class="promo-box">
+            <p>
+                Shirali va mazali yangi
+                qizil olma.
+            </p>
 
-            <input
-                type="text"
-                id="promoInput"
-                placeholder="Promokodni kiriting"
-            >
+
+            <strong>
+                12 000 so‘m
+            </strong>
 
 
             <button
-                onclick="checkPromo()"
+                onclick="
+                    addToCart(
+                        'Qizil olma'
+                    )
+                "
             >
-                Tekshirish
+
+                🛒 Savatchaga qo‘shish
+
             </button>
 
         </div>
 
-
-        <div id="promoResult"></div>
-
-
-        <div class="promo-code">
-            MEVAMIX10
-        </div>
-
-    </div>
-
-</section>
+    </article>
 
 
 
-<!-- ========================================
-     CART BUTTON
-======================================== -->
+    <!-- BANAN -->
 
-<button
-    class="cart-button"
-    onclick="toggleCart()"
->
-
-    🛒
-
-    <span id="cartCount">
-        0
-    </span>
-
-</button>
-
-
-
-<!-- ========================================
-     CART
-======================================== -->
-
-<div
-    class="cart-overlay"
-    onclick="toggleCart()"
-></div>
-
-
-<aside class="cart">
-
-    <div class="cart-header">
-
-        <div>
-
-            <span>
-                🛒
-            </span>
-
-            <h2>
-                Savatcha
-            </h2>
-
-        </div>
-
-
-        <button
-            onclick="toggleCart()"
-        >
-            ✕
-        </button>
-
-    </div>
-
-
-
-    <div
-        class="cart-items"
-        id="cartItems"
+    <article
+        class="fruit-item"
+        data-name="Banan"
+        data-category="tropik"
     >
 
-        <div class="empty-cart">
+        <div class="fruit-image">
 
-            <div>
-                🛒
-            </div>
-
-            <h3>
-                Savatcha bo‘sh
-            </h3>
-
-            <p>
-                Mevalar yoki savatlardan
-                birini tanlang 🍎
-            </p>
+            <img
+                src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=900&q=85"
+                alt="Banan"
+            >
 
         </div>
 
-    </div>
 
+        <div class="fruit-info">
 
-
-    <div class="cart-footer">
-
-        <div class="cart-total">
-
-            <span>
-                Jami:
+            <span class="fruit-tag">
+                TROPIK
             </span>
 
-            <strong id="cartTotal">
-                0 so‘m
+
+            <h3>
+                Banan 🍌
+            </h3>
+
+
+            <p>
+                Yumshoq, shirin va
+                mazali banan.
+            </p>
+
+
+            <strong>
+                18 000 so‘m
             </strong>
+
+
+            <button
+                onclick="
+                    addToCart(
+                        'Banan'
+                    )
+                "
+            >
+
+                🛒 Savatchaga qo‘shish
+
+            </button>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- APELSIN -->
+
+    <article
+        class="fruit-item"
+        data-name="Apelsin"
+        data-category="klassik"
+    >
+
+        <div class="fruit-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=900&q=85"
+                alt="Apelsin"
+            >
 
         </div>
 
 
-        <button
-            class="checkout-button"
-            onclick="checkout()"
-        >
-            Buyurtma berish 🎉
-        </button>
+        <div class="fruit-info">
 
-    </div>
-
-</aside>
+            <span class="fruit-tag">
+                KLASSIK
+            </span>
 
 
+            <h3>
+                Apelsin 🍊
+            </h3>
 
-<!-- ========================================
-     FOOTER
-======================================== -->
 
-<footer class="footer">
+            <p>
+                Vitaminlarga boy,
+                suvli apelsin.
+            </p>
 
-    <div class="footer-logo">
-        Meva <span>Mix</span> 🍓
-    </div>
+
+            <strong>
+                15 000 so‘m
+            </strong>
+
+
+            <button
+                onclick="
+                    addToCart(
+                        'Apelsin'
+                    )
+                "
+            >
+
+                🛒 Savatchaga qo‘shish
+
+            </button>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- QULUPNAY -->
+
+    <article
+        class="fruit-item"
+        data-name="Qulupnay"
+        data-category="rezavor"
+    >
+
+        <div class="fruit-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=900&q=85"
+                alt="Qulupnay"
+            >
+
+        </div>
+
+
+        <div class="fruit-info">
+
+            <span class="fruit-tag">
+                REZAVOR
+            </span>
+
+
+            <h3>
+                Qulupnay 🍓
+            </h3>
+
+
+            <p>
+                Xushbo‘y va shirin
+                yangi qulupnay.
+            </p>
+
+
+            <strong>
+                25 000 so‘m
+            </strong>
+
+
+            <button
+                onclick="
+                    addToCart(
+                        'Qulupnay'
+                    )
+                "
+            >
+
+                🛒 Savatchaga qo‘shish
+
+            </button>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- UZUM -->
+
+    <article
+        class="fruit-item"
+        data-name="Uzum"
+        data-category="rezavor"
+    >
+
+        <div class="fruit-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=900&q=85"
+                alt="Uzum"
+            >
+
+        </div>
+
+
+        <div class="fruit-info">
+
+            <span class="fruit-tag">
+                REZAVOR
+            </span>
+
+
+            <h3>
+                Uzum 🍇
+            </h3>
+
+
+            <p>
+                Shirin va shirali
+                uzum donalari.
+            </p>
+
+
+            <strong>
+                22 000 so‘m
+            </strong>
+
+
+            <button
+                onclick="
+                    addToCart(
+                        'Uzum'
+                    )
+                "
+            >
+
+                🛒 Savatchaga qo‘shish
+
+            </button>
+
+        </div>
+
+    </article>
+
+
+
+    <!-- MANGO -->
+
+    <article
+        class="fruit-item"
+        data-name="Mango"
+        data-category="tropik"
+    >
+
+        <div class="fruit-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=900&q=85"
+                alt="Mango"
+            >
+
+        </div>
+
+
+        <div class="fruit-info">
+
+            <span class="fruit-tag">
+                TROPIK
+            </span>
+
+
+            <h3>
+                Mango 🥭
+            </h3>
+
+
+            <p>
+                Yumshoq va shirin
+                tropik mango.
+            </p>
+
+
+            <strong>
+                30 000 so‘m
+            </strong>
+
+
+            <button
+                onclick="
+                    addToCart(
+                        'Mango'
+                    )
+                "
+            >
+
+                🛒 Savatchaga qo‘shish
+
+            </button>
+
+        </div>
+
+    </article>
+
+
+</div>
+```
+
+
+
+```
+<div class="about-visual">
+
+    <img
+        src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=1000&q=85"
+        alt="Yangi mevalar"
+    >
+
+</div>
+
+
+
+<div class="about-text">
+
+    <small>
+        MEVA MIX HAQIDA
+    </small>
+
+
+    <h2>
+
+        Meva tanlash
+        <span>
+            endi oson.
+        </span>
+
+    </h2>
 
 
     <p>
-        Har kuni yangi meva,
-        har kuni yaxshi kayfiyat! ❤️
+
+        Biz har kuni eng sifatli
+        va yangi mevalarni tanlab,
+        sizga yetkazishga harakat
+        qilamiz.
+
+        Meva Mix bilan foydali
+        va mazali tanlov qiling.
+
     </p>
 
 
-    <div class="footer-contact">
+    <div class="about-list">
 
-        📞 Buyurtma uchun:
+        <div>
+            🍎 Yangi mevalar
+        </div>
 
-        <a href="tel:+998909627474">
-            +998 90 962 74 74
-        </a>
+        <div>
+            🌱 Tabiiy mahsulot
+        </div>
+
+        <div>
+            🚚 Tez xizmat
+        </div>
+
+        <div>
+            ❤️ Sifat kafolati
+        </div>
+
+    </div>
+
+</div>
+```
+
+
+
+```
+<div class="promo-content">
+
+    <div class="promo-icon">
+        🎁
+    </div>
+
+
+    <small>
+        MAXSUS TAKLIF
+    </small>
+
+
+    <h2>
+
+        10% chegirma
+        <span>
+            oling!
+        </span>
+
+    </h2>
+
+
+    <p>
+
+        Promokodni kiriting va
+        buyurtmangiz uchun
+        10% chegirmaga ega bo‘ling.
+
+    </p>
+
+
+
+    <div class="promo-box">
+
+        <input
+            type="text"
+            id="promoInput"
+            placeholder="Promokodni kiriting"
+        >
+
+
+        <button
+            onclick="checkPromo()"
+        >
+
+            Tekshirish
+
+        </button>
 
     </div>
 
 
-    <div class="footer-bottom">
+    <div
+        id="promoResult"
+    ></div>
 
-        © 2026 Meva Mix.
-        Barcha huquqlar himoyalangan.
+
+    <div class="promo-code">
+
+        MEVAMIX10
 
     </div>
 
-</footer>
+</div>
+```
 
 
 
-<!-- ========================================
-     JAVASCRIPT
-======================================== -->
+\<button
+class="cart-button"
+onclick="toggleCart()"
 
-<script src="script.js"></script>
+>
+
+```
+🛒
+
+<span id="cartCount">
+    0
+</span>
+```
 
 
-</body>
-</html>
+
+```
+<div class="cart-header">
+
+    <div>
+
+        <span>
+            🛒
+        </span>
+
+        <h2>
+            Savatcha
+        </h2>
+
+    </div>
+
+
+    <button
+        onclick="toggleCart()"
+    >
+
+        ✕
+
+    </button>
+
+</div>
+
+
+
+<div
+    class="cart-items"
+    id="cartItems"
+>
+
+    <div class="empty-cart">
+
+        <div>
+            🛒
+        </div>
+
+        <h3>
+            Savatcha bo‘sh
+        </h3>
+
+        <p>
+            Mevalardan birortasini
+            tanlang 🍎
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<div class="cart-footer">
+
+
+    <div class="cart-total">
+
+        <span>
+            Jami:
+        </span>
+
+        <strong id="cartTotal">
+            0 so‘m
+        </strong>
+
+    </div>
+
+
+    <button
+        class="checkout-button"
+        onclick="checkout()"
+    >
+
+        Buyurtma berish 🎉
+
+    </button>
+
+</div>
+```
+
+
+
+```
+<div class="footer-logo">
+
+    Meva <span>Mix</span> 🍓
+
+</div>
+
+
+<p>
+
+    Har kuni yangi meva,
+    har kuni yaxshi kayfiyat! ❤️
+
+</p>
+
+
+<div class="footer-bottom">
+
+    © 2026 Meva Mix.
+    Barcha huquqlar himoyalangan.
+
+</div>
+```
