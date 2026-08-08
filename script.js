@@ -1,21 +1,18 @@
-
+```javascript
 // ========================================
 // 🍓 MEVA MIX — JAVASCRIPT
 // ========================================
 
 let cart = [];
-
 let promoApplied = false;
 
 const DISCOUNT = 0.10;
-
 
 // ========================================
 // 🍎 MEVALAR VA SAVATLAR
 // ========================================
 
 const fruits = {
-
     "Qizil olma": {
         price: 25000
     },
@@ -39,7 +36,6 @@ const fruits = {
     "Mango": {
         price: 55000
     },
-
 
     // 🎁 SAVATLAR
 
@@ -66,86 +62,57 @@ const fruits = {
     "Luxury Gift Box": {
         price: 699000
     }
-
 };
-
 
 // ========================================
 // 🌐 SAYT YUKLANGANDA
 // ========================================
 
 document.addEventListener("DOMContentLoaded", () => {
-
     updateCart();
-
     startScrollAnimation();
-
 });
-
 
 // ========================================
 // 🍓 MEVALARNI KO‘RISH
 // ========================================
 
 function showFruits() {
-
-    const section =
-        document.getElementById("mevalar");
+    const section = document.getElementById("mevalar");
 
     if (!section) return;
 
     section.scrollIntoView({
-        behavior: "smooth"
+        behavior: "smooth",
+        block: "start"
     });
-
 }
-
 
 // ========================================
 // 🛒 SAVATCHAGA QO‘SHISH
 // ========================================
 
 function addToCart(name) {
-
     if (!fruits[name]) {
-
-        console.error(
-            "Mahsulot topilmadi:",
-            name
-        );
-
+        console.error("Mahsulot topilmadi:", name);
         return;
-
     }
 
-
-    const existing =
-        cart.find(
-            item => item.name === name
-        );
-
+    const existing = cart.find(
+        item => item.name === name
+    );
 
     if (existing) {
-
         existing.quantity++;
-
     } else {
-
         cart.push({
-
             name: name,
-
             price: fruits[name].price,
-
             quantity: 1
-
         });
-
     }
 
-
     updateCart();
-
 
     showMessage(
         "🛒",
@@ -153,107 +120,49 @@ function addToCart(name) {
         "Savatchaga qo‘shildi!"
     );
 
-
-    const button =
-        document.querySelector(
-            ".cart-button"
-        );
-
+    const button = document.querySelector(".cart-button");
 
     if (button) {
-
-        button.classList.remove(
-            "cart-shake"
-        );
+        button.classList.remove("cart-shake");
 
         void button.offsetWidth;
 
-        button.classList.add(
-            "cart-shake"
-        );
-
+        button.classList.add("cart-shake");
     }
-
 }
-
 
 // ========================================
 // 🔄 SAVATCHANI YANGILASH
 // ========================================
 
 function updateCart() {
+    const cartItems = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
 
-    const cartItems =
-        document.getElementById(
-            "cartItems"
-        );
-
-    const cartCount =
-        document.getElementById(
-            "cartCount"
-        );
-
-    const cartTotal =
-        document.getElementById(
-            "cartTotal"
-        );
-
-
-    if (
-        !cartItems ||
-        !cartCount ||
-        !cartTotal
-    ) return;
-
+    if (!cartItems || !cartCount || !cartTotal) return;
 
     let count = 0;
-
     let subtotal = 0;
 
-
     cart.forEach(item => {
-
         count += item.quantity;
-
-        subtotal +=
-            item.price *
-            item.quantity;
-
+        subtotal += item.price * item.quantity;
     });
 
-
     // 💰 CHEGIRMA
+    const discount = promoApplied
+        ? subtotal * DISCOUNT
+        : 0;
 
-    let discount = 0;
-
-    let total = subtotal;
-
-
-    if (promoApplied) {
-
-        discount =
-            subtotal * DISCOUNT;
-
-        total =
-            subtotal - discount;
-
-    }
-
+    const total = subtotal - discount;
 
     // 🛒 COUNT
-
     cartCount.textContent = count;
 
-
     // 💰 TOTAL
-
-    if (
-        promoApplied &&
-        subtotal > 0
-    ) {
-
+    if (promoApplied && subtotal > 0) {
         cartTotal.innerHTML = `
-
             <span
                 style="
                     text-decoration: line-through;
@@ -261,609 +170,385 @@ function updateCart() {
                     margin-right: 8px;
                 "
             >
-                ${formatPrice(subtotal)}
-                so‘m
+                ${formatPrice(subtotal)} so‘m
             </span>
 
             <strong>
-                ${formatPrice(total)}
-                so‘m
+                ${formatPrice(total)} so‘m
             </strong>
-
         `;
-
     } else {
-
         cartTotal.textContent =
-            formatPrice(total) +
-            " so‘m";
-
+            `${formatPrice(total)} so‘m`;
     }
 
-
-    // 🛒 BO‘SH
-
+    // 🛒 SAVATCHA BO‘SH
     if (cart.length === 0) {
-
         cartItems.innerHTML = `
-
             <div class="empty-cart">
-
-                <div>
-                    🛒
-                </div>
+                <div>🛒</div>
 
                 <h3>
                     Savatcha bo‘sh
                 </h3>
 
                 <p>
-                    Mevalar yoki
-                    savatlardan birini
-                    tanlang 🍓
+                    Mevalar yoki savatlardan
+                    birini tanlang 🍓
                 </p>
-
             </div>
-
         `;
 
         return;
-
     }
 
-
+    // 🍎 CART ITEMS
     cartItems.innerHTML = "";
 
+    cart.forEach((item, index) => {
+        const element = document.createElement("div");
 
-    // 🍎 CART ITEMS
+        element.className = "cart-item";
 
-    cart.forEach(
-        (item, index) => {
-
-            const element =
-                document.createElement(
-                    "div"
-                );
-
-
-            element.className =
-                "cart-item";
-
-
-            element.innerHTML = `
-
-                <div class="cart-item-image">
-
-                    <div
-                        style="
-                            width:100%;
-                            height:100%;
-                            display:flex;
-                            align-items:center;
-                            justify-content:center;
-                            font-size:32px;
-                        "
-                    >
-                        ${getFruitEmoji(item.name)}
-                    </div>
-
-                </div>
-
-
-                <div class="cart-item-info">
-
-                    <h4>
-                        ${item.name}
-                    </h4>
-
-
-                    <p>
-
-                        ${formatPrice(item.price)}
-                        so‘m ×
-                        ${item.quantity}
-
-                    </p>
-
-                </div>
-
-
-                <div class="cart-item-controls">
-
-                    <button
-                        onclick="decreaseQuantity(${index})"
-                    >
-                        −
-                    </button>
-
-                    <span>
-                        ${item.quantity}
-                    </span>
-
-                    <button
-                        onclick="increaseQuantity(${index})"
-                    >
-                        +
-                    </button>
-
-                </div>
-
-
-                <button
-                    class="remove-item"
-                    onclick="removeFromCart(${index})"
+        element.innerHTML = `
+            <div class="cart-item-image">
+                <div
+                    style="
+                        width:100%;
+                        height:100%;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        font-size:32px;
+                    "
                 >
-                    🗑️
+                    ${getFruitEmoji(item.name)}
+                </div>
+            </div>
+
+            <div class="cart-item-info">
+                <h4>
+                    ${item.name}
+                </h4>
+
+                <p>
+                    ${formatPrice(item.price)}
+                    so‘m × ${item.quantity}
+                </p>
+            </div>
+
+            <div class="cart-item-controls">
+                <button
+                    type="button"
+                    onclick="decreaseQuantity(${index})"
+                >
+                    −
                 </button>
 
-            `;
+                <span>
+                    ${item.quantity}
+                </span>
 
+                <button
+                    type="button"
+                    onclick="increaseQuantity(${index})"
+                >
+                    +
+                </button>
+            </div>
 
-            cartItems.appendChild(
-                element
-            );
+            <button
+                type="button"
+                class="remove-item"
+                onclick="removeFromCart(${index})"
+                aria-label="O‘chirish"
+            >
+                🗑️
+            </button>
+        `;
 
-        }
-    );
-
+        cartItems.appendChild(element);
+    });
 }
-
 
 // ========================================
 // ➕ MIQDORNI OSHIRISH
 // ========================================
 
 function increaseQuantity(index) {
-
-    if (
-        !cart[index]
-    ) return;
-
+    if (!cart[index]) return;
 
     cart[index].quantity++;
 
     updateCart();
-
 }
-
 
 // ========================================
 // ➖ MIQDORNI KAMAYTIRISH
 // ========================================
 
 function decreaseQuantity(index) {
+    if (!cart[index]) return;
 
-    if (
-        !cart[index]
-    ) return;
-
-
-    if (
-        cart[index].quantity > 1
-    ) {
-
+    if (cart[index].quantity > 1) {
         cart[index].quantity--;
-
     } else {
-
         cart.splice(index, 1);
-
     }
 
-
     updateCart();
-
 }
-
 
 // ========================================
 // 🍎 EMOJI
 // ========================================
 
 function getFruitEmoji(name) {
-
     const emojis = {
-
         "Qizil olma": "🍎",
-
         "Banan": "🍌",
-
         "Apelsin": "🍊",
-
         "Qulupnay": "🍓",
-
         "Uzum": "🍇",
-
         "Mango": "🥭",
 
         "Premium Meva Savati": "🍎🍓🍇",
-
         "Shirinlik Savati": "🍫🍬🍪",
-
         "Sovg‘a Savati": "🎁🍓🍫",
-
         "Premium Mix Savati": "🥜🍓🍫",
-
         "Bayram Savati": "🎉🍉🍫",
-
         "Luxury Gift Box": "👑🎁🍓"
-
     };
 
-
     return emojis[name] || "🍓";
-
 }
-
 
 // ========================================
 // 💰 NARX FORMAT
 // ========================================
 
 function formatPrice(number) {
-
-    return Math.round(
-        Number(number)
-    ).toLocaleString(
-        "uz-UZ"
-    );
-
+    return Math.round(Number(number))
+        .toLocaleString("uz-UZ");
 }
 
-
 // ========================================
-// 🗑️ O‘CHIRISH
+// 🗑️ SAVATCHADAN O‘CHIRISH
 // ========================================
 
 function removeFromCart(index) {
+    if (index < 0 || index >= cart.length) return;
 
-    if (
-        index < 0 ||
-        index >= cart.length
-    ) return;
-
-
-    const removed =
-        cart[index].name;
-
+    const removed = cart[index].name;
 
     cart.splice(index, 1);
 
-
     updateCart();
-
 
     showMessage(
         "🗑️",
         removed,
         "Savatchadan olib tashlandi"
     );
-
 }
 
-
 // ========================================
-// 🛒 SAVATCHANI OCHISH
+// 🛒 SAVATCHANI OCHISH / YOPISH
 // ========================================
 
 function toggleCart() {
+    const panel = document.getElementById("cartPanel");
+    const overlay = document.getElementById("cartOverlay");
 
-    const panel =
-        document.getElementById(
-            "cartPanel"
-        );
+    if (!panel || !overlay) return;
 
+    panel.classList.toggle("active");
+    overlay.classList.toggle("active");
 
-    const overlay =
-        document.getElementById(
-            "cartOverlay"
-        );
-
-
-    if (
-        !panel ||
-        !overlay
-    ) return;
-
-
-    panel.classList.toggle(
-        "active"
-    );
-
-
-    overlay.classList.toggle(
-        "active"
-    );
-
+    document.body.style.overflow =
+        panel.classList.contains("active")
+            ? "hidden"
+            : "";
 }
-
 
 // ========================================
 // 🎉 BUYURTMA
 // ========================================
 
 function checkout() {
-
     if (cart.length === 0) {
-
-        alert(
-            "🛒 Savatchangiz bo‘sh!"
-        );
-
+        alert("🛒 Savatchangiz bo‘sh!");
         return;
-
     }
-
 
     let subtotal = 0;
 
-
     cart.forEach(item => {
-
-        subtotal +=
-            item.price *
-            item.quantity;
-
+        subtotal += item.price * item.quantity;
     });
 
+    const discount = promoApplied
+        ? subtotal * DISCOUNT
+        : 0;
 
-    let discount = 0;
-
-
-    if (promoApplied) {
-
-        discount =
-            subtotal * DISCOUNT;
-
-    }
-
-
-    const total =
-        subtotal - discount;
-
+    const total = subtotal - discount;
 
     let message =
         "🎉 Buyurtmangiz tayyor!\n\n";
 
-
     message +=
         "📦 Mahsulotlar:\n";
 
-
     cart.forEach(item => {
-
         message +=
-            "• " +
-            item.name +
-            " × " +
-            item.quantity +
-            "\n";
-
+            `• ${item.name} × ${item.quantity}\n`;
     });
 
-
     message +=
-        "\n💰 Jami: " +
-        formatPrice(total) +
-        " so‘m";
-
+        `\n💰 Jami: ${formatPrice(total)} so‘m`;
 
     if (promoApplied) {
-
         message +=
             "\n🎟️ MEVAMIX10 — 10% chegirma";
-
     }
-
 
     message +=
         "\n\n📞 Buyurtma uchun:" +
         "\n+998 90 962 74 74";
 
-
     alert(message);
 
-
     cart = [];
-
     promoApplied = false;
-
 
     updateCart();
 
+    const panel = document.getElementById("cartPanel");
+    const overlay = document.getElementById("cartOverlay");
 
-    toggleCart();
+    if (panel) {
+        panel.classList.remove("active");
+    }
 
+    if (overlay) {
+        overlay.classList.remove("active");
+    }
+
+    document.body.style.overflow = "";
 }
-
 
 // ========================================
 // 🔍 QIDIRUV
 // ========================================
 
 function searchFruits() {
-
-    const input =
-        document.getElementById(
-            "searchInput"
-        );
-
+    const input = document.getElementById("searchInput");
 
     if (!input) return;
 
-
-    const search =
-        input.value
-            .toLowerCase()
-            .trim();
-
+    const search = input.value
+        .toLowerCase()
+        .trim();
 
     const cards =
-        document.querySelectorAll(
-            ".fruit-item"
-        );
-
+        document.querySelectorAll(".fruit-item");
 
     cards.forEach(card => {
-
         const name =
-            card.dataset.name
+            (card.dataset.name || "")
                 .toLowerCase();
 
-
-        if (
-            name.includes(search)
-        ) {
-
-            card.classList.remove(
-                "hidden"
-            );
-
+        if (name.includes(search)) {
+            card.classList.remove("hidden");
         } else {
-
-            card.classList.add(
-                "hidden"
-            );
-
+            card.classList.add("hidden");
         }
-
     });
-
 }
-
 
 // ========================================
 // 🏷️ KATEGORIYA
 // ========================================
 
-function filterFruits(
-    category,
-    button
-) {
-
+function filterFruits(category, button) {
     const cards =
-        document.querySelectorAll(
-            ".fruit-item"
-        );
-
+        document.querySelectorAll(".fruit-item");
 
     const buttons =
-        document.querySelectorAll(
-            ".category"
-        );
-
+        document.querySelectorAll(".category");
 
     buttons.forEach(btn => {
-
-        btn.classList.remove(
-            "active"
-        );
-
+        btn.classList.remove("active");
     });
 
-
     if (button) {
-
-        button.classList.add(
-            "active"
-        );
-
+        button.classList.add("active");
     }
 
-
     cards.forEach(card => {
-
         const cardCategory =
-            card.dataset.category;
-
+            card.dataset.category || "";
 
         if (
             category === "all" ||
             cardCategory === category
         ) {
-
-            card.classList.remove(
-                "hidden"
-            );
-
+            card.classList.remove("hidden");
         } else {
-
-            card.classList.add(
-                "hidden"
-            );
-
+            card.classList.add("hidden");
         }
-
     });
-
 }
-
 
 // ========================================
 // 🎟️ PROMOKOD
 // ========================================
 
 function checkPromo() {
-
     const input =
-        document.getElementById(
-            "promoInput"
-        );
-
+        document.getElementById("promoInput");
 
     const result =
-        document.getElementById(
-            "promoResult"
-        );
+        document.getElementById("promoResult");
 
-
-    if (
-        !input ||
-        !result
-    ) return;
-
+    if (!input || !result) return;
 
     const code =
-        input.value
-            .trim()
-            .toUpperCase();
+        input.value.trim().toUpperCase();
 
+    // ⚠️ BO‘SH
+    if (code === "") {
+        result.innerHTML =
+            "⚠️ Promokodni kiriting.";
+
+        result.className =
+            "promo-error";
+
+        return;
+    }
 
     // 🎉 TO‘G‘RI
-
-    if (
-        code === "MEVAMIX10"
-    ) {
-
+    if (code === "MEVAMIX10") {
         if (promoApplied) {
-
             result.innerHTML = `
-
                 ℹ️ <strong>
-                Promokod allaqachon
-                ishlatilgan!
+                    Promokod allaqachon ishlatilgan!
                 </strong>
-
             `;
 
             result.className =
                 "promo-success";
 
             return;
-
         }
-
 
         promoApplied = true;
 
-
         updateCart();
 
-
         result.innerHTML = `
-
             🎉 <strong>
-            Promokod qabul qilindi!
+                Promokod qabul qilindi!
             </strong>
 
             <br>
@@ -873,16 +558,12 @@ function checkPromo() {
                 10% chegirma
             </strong>
             berildi! 🍓
-
         `;
-
 
         result.className =
             "promo-success";
 
-
         input.value = "";
-
 
         showMessage(
             "🎟️",
@@ -890,196 +571,103 @@ function checkPromo() {
             "10% chegirma faollashtirildi!"
         );
 
-
         return;
-
     }
-
-
-    // ⚠️ BO‘SH
-
-    if (code === "") {
-
-        result.innerHTML = `
-
-            ⚠️ Promokodni kiriting.
-
-        `;
-
-
-        result.className =
-            "promo-error";
-
-
-        return;
-
-    }
-
 
     // ❌ XATO
-
-    result.innerHTML = `
-
-        ❌ Promokod noto‘g‘ri.
-
-    `;
-
+    result.innerHTML =
+        "❌ Promokod noto‘g‘ri.";
 
     result.className =
         "promo-error";
-
 }
-
 
 // ========================================
 // 🔔 XABAR
 // ========================================
 
-function showMessage(
-    icon,
-    title,
-    text
-) {
-
+function showMessage(icon, title, text) {
     const message =
-        document.createElement(
-            "div"
-        );
-
+        document.createElement("div");
 
     message.className =
         "fruit-message";
 
-
     message.innerHTML = `
-
         <div class="message-icon">
             ${icon}
         </div>
 
-
         <div>
-
             <strong>
                 ${title}
             </strong>
 
-
             <p>
                 ${text}
             </p>
-
         </div>
-
     `;
 
+    document.body.appendChild(message);
 
-    document.body.appendChild(
-        message
-    );
-
-
-    setTimeout(() => {
-
-        message.classList.add(
-            "message-show"
-        );
-
-    }, 50);
-
+    requestAnimationFrame(() => {
+        message.classList.add("message-show");
+    });
 
     setTimeout(() => {
-
-        message.classList.remove(
-            "message-show"
-        );
-
+        message.classList.remove("message-show");
 
         setTimeout(() => {
-
             message.remove();
-
         }, 500);
-
     }, 2500);
-
 }
-
 
 // ========================================
 // ✨ SCROLL ANIMATION
 // ========================================
 
 function startScrollAnimation() {
-
     const elements =
         document.querySelectorAll(
-            ".fruit-item, .basket-card, .about-visual, .about-text, .promo-content, .stats"
+            ".fruit-item, .basket-card, " +
+            ".about-visual, .about-text, " +
+            ".promo-content, .stats"
         );
 
-
-    if (
-        !("IntersectionObserver" in window)
-    ) {
-
-        elements.forEach(
-            element => {
-
-                element.classList.add(
-                    "show-animation"
-                );
-
-            }
-        );
+    if (!("IntersectionObserver" in window)) {
+        elements.forEach(element => {
+            element.classList.add("show-animation");
+        });
 
         return;
-
     }
-
 
     const observer =
         new IntersectionObserver(
             entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add(
+                            "show-animation"
+                        );
 
-                entries.forEach(
-                    entry => {
-
-                        if (
-                            entry.isIntersecting
-                        ) {
-
-                            entry.target.classList.add(
-                                "show-animation"
-                            );
-
-                            observer.unobserve(
-                                entry.target
-                            );
-
-                        }
-
+                        observer.unobserve(
+                            entry.target
+                        );
                     }
-                );
-
+                });
             },
             {
                 threshold: 0.15
             }
         );
 
-
-    elements.forEach(
-        element => {
-
-            observer.observe(
-                element
-            );
-
-        }
-    );
-
+    elements.forEach(element => {
+        observer.observe(element);
+    });
 }
-
 
 // ========================================
 // 🖱️ PARALLAX
@@ -1088,48 +676,33 @@ function startScrollAnimation() {
 document.addEventListener(
     "mousemove",
     event => {
-
         const fruit =
             document.querySelector(
-                ".hero-fruit"
+                ".hero-main-fruit"
             );
-
 
         if (!fruit) return;
 
-
         const x =
-            (
-                window.innerWidth / 2 -
-                event.clientX
-            ) / 60;
-
+            (window.innerWidth / 2 -
+                event.clientX) / 60;
 
         const y =
-            (
-                window.innerHeight / 2 -
-                event.clientY
-            ) / 60;
-
+            (window.innerHeight / 2 -
+                event.clientY) / 60;
 
         fruit.style.transform =
-            `
-            translate(${x}px, ${y}px)
-            scale(1.03)
-            `;
-
+            `translate(${x}px, ${y}px)
+             scale(1.03)`;
     }
 );
-
 
 // ========================================
 // 🍉 UCHIB YURADIGAN MEVALAR
 // ========================================
 
 function createFloatingFruit() {
-
     const fruitList = [
-
         "🍎",
         "🍊",
         "🍌",
@@ -1138,19 +711,13 @@ function createFloatingFruit() {
         "🥭",
         "🍍",
         "🍉"
-
     ];
 
-
     const fruit =
-        document.createElement(
-            "div"
-        );
-
+        document.createElement("div");
 
     fruit.className =
         "random-fruit";
-
 
     fruit.textContent =
         fruitList[
@@ -1160,43 +727,29 @@ function createFloatingFruit() {
             )
         ];
 
-
     fruit.style.left =
-        Math.random() * 100 +
-        "vw";
-
+        Math.random() * 100 + "vw";
 
     fruit.style.fontSize =
-        20 +
-        Math.random() * 30 +
-        "px";
+        20 + Math.random() * 30 + "px";
 
+    const duration =
+        5 + Math.random() * 5;
 
     fruit.style.animationDuration =
-        5 +
-        Math.random() * 5 +
-        "s";
+        duration + "s";
 
-
-    document.body.appendChild(
-        fruit
-    );
-
+    document.body.appendChild(fruit);
 
     setTimeout(() => {
-
         fruit.remove();
-
-    }, 10000);
-
+    }, (duration + 1) * 1000);
 }
-
 
 setInterval(
     createFloatingFruit,
     4000
 );
-
 
 // ========================================
 // 🎮 SECRET MEVA MODE 😎
@@ -1211,54 +764,38 @@ const secretCode = [
     "a"
 ];
 
-
 document.addEventListener(
     "keydown",
     event => {
-
         secretKeys.push(
             event.key.toLowerCase()
         );
-
 
         if (
             secretKeys.length >
             secretCode.length
         ) {
-
             secretKeys.shift();
-
         }
-
 
         if (
             secretKeys.join("") ===
             secretCode.join("")
         ) {
-
             document.body.style.transition =
-                "2s";
-
+                "filter 2s";
 
             document.body.style.filter =
                 "hue-rotate(120deg)";
 
-
             setTimeout(() => {
-
-                document.body.style.filter =
-                    "";
-
+                document.body.style.filter = "";
             }, 5000);
 
-
             secretKeys = [];
-
         }
-
     }
 );
-
 
 // ========================================
 // 🖱️ BUTTON CLICK ANIMATION
@@ -1267,29 +804,47 @@ document.addEventListener(
 document.addEventListener(
     "click",
     event => {
-
         const button =
-            event.target.closest(
-                "button"
-            );
-
+            event.target.closest("button");
 
         if (!button) return;
-
 
         button.classList.add(
             "button-click"
         );
 
-
         setTimeout(() => {
-
             button.classList.remove(
                 "button-click"
             );
-
         }, 250);
+    }
+);
 
+// ========================================
+// ⌨️ ESC — SAVATCHANI YOPISH
+// ========================================
+
+document.addEventListener(
+    "keydown",
+    event => {
+        if (event.key !== "Escape") return;
+
+        const panel =
+            document.getElementById("cartPanel");
+
+        const overlay =
+            document.getElementById("cartOverlay");
+
+        if (panel) {
+            panel.classList.remove("active");
+        }
+
+        if (overlay) {
+            overlay.classList.remove("active");
+        }
+
+        document.body.style.overflow = "";
     }
 );
 ```
