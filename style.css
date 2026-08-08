@@ -1,3 +1,4 @@
+```css
 /* =========================================
    MEVA MIX 🍓
    MAIN CSS
@@ -19,6 +20,7 @@ body {
     color: #203126;
     overflow-x: hidden;
 }
+
 
 /* =========================================
    NAVBAR
@@ -56,18 +58,19 @@ body {
         0 10px 35px rgba(0, 0, 0, 0.08);
 }
 
+
 /* LOGO */
 
 .logo {
     font-size: 24px;
     font-weight: 800;
-
     white-space: nowrap;
 }
 
 .logo span {
     color: #f05a3c;
 }
+
 
 /* NAV LINKS */
 
@@ -112,6 +115,7 @@ body {
 .navbar nav a:hover::after {
     width: 100%;
 }
+
 
 /* NAV BUTTON */
 
@@ -185,6 +189,7 @@ body {
     z-index: 0;
 }
 
+
 /* HERO TEXT */
 
 .hero-text {
@@ -213,7 +218,6 @@ body {
         transform:
             translateX(0);
     }
-
 }
 
 .hero-small {
@@ -258,6 +262,7 @@ body {
 
     margin-bottom: 35px;
 }
+
 
 /* HERO BUTTONS */
 
@@ -356,7 +361,6 @@ body {
             scale(1)
             rotate(0);
     }
-
 }
 
 .hero-circle {
@@ -378,14 +382,14 @@ body {
 
     0%,
     100% {
-        transform: translateY(0);
+        transform:
+            translateY(0);
     }
 
     50% {
         transform:
             translateY(-20px);
     }
-
 }
 
 .hero-main-fruit {
@@ -440,7 +444,6 @@ body {
             translateY(-20px)
             rotate(3deg);
     }
-
 }
 
 
@@ -509,7 +512,6 @@ body {
             translateY(-15px)
             rotate(10deg);
     }
-
 }
 
 
@@ -564,7 +566,6 @@ body {
         transform:
             translateY(0);
     }
-
 }
 
 .stat {
@@ -786,11 +787,7 @@ body {
             translateY(0)
             scale(1);
     }
-
 }
-
-
-/* FRUIT IMAGE */
 
 .fruit-image {
     height: 270px;
@@ -814,9 +811,6 @@ body {
 .fruit-image img {
     transform: scale(1.1);
 }
-
-
-/* FRUIT INFO */
 
 .fruit-info {
     padding: 25px;
@@ -1065,7 +1059,6 @@ body {
             translateY(-15px)
             rotate(5deg);
     }
-
 }
 
 .promo-content small {
@@ -1404,7 +1397,6 @@ body {
         transform:
             translateY(-12px);
     }
-
 }
 
 .empty-cart h3 {
@@ -1447,7 +1439,6 @@ body {
         transform:
             translateX(0);
     }
-
 }
 
 .cart-item-image {
@@ -1659,7 +1650,6 @@ body {
             translateY(110vh)
             rotate(360deg);
     }
-
 }
 
 
@@ -1684,6 +1674,10 @@ footer {
     font-size: 25px;
 
     font-weight: 800;
+}
+
+.footer-logo span {
+    color: #f05a3c;
 }
 
 footer p {
@@ -1720,7 +1714,45 @@ footer p {
         transform:
             scale(0.94);
     }
+}
 
+
+/* =========================================
+   CART SHAKE
+========================================= */
+
+.cart-shake {
+    animation:
+        cartShake 0.45s ease;
+}
+
+@keyframes cartShake {
+
+    25% {
+        transform: rotate(-10deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
+
+    75% {
+        transform: rotate(-6deg);
+    }
+
+    100% {
+        transform: rotate(0);
+    }
+}
+
+
+/* =========================================
+   SCROLL ANIMATION
+========================================= */
+
+.show-animation {
+    animation:
+        cardAppear 0.8s ease forwards;
 }
 
 
@@ -1765,8 +1797,8 @@ footer p {
     .about {
         grid-template-columns: 1fr;
     }
-
 }
+
 
 @media (max-width: 650px) {
 
@@ -1877,5 +1909,5 @@ footer p {
         right: 18px;
         bottom: 18px;
     }
-
 }
+```
