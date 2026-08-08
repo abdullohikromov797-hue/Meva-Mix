@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 
@@ -21,14 +20,14 @@
 </head>
 
 
-<body id="bosh">
+<body>
 
 
 <!-- ========================================
      HEADER
 ======================================== -->
 
-<header class="header">
+<header class="header" id="bosh">
 
     <div class="logo">
         Meva <span>Mix</span> 🍓
@@ -135,6 +134,7 @@
         <div class="hero-phone">
 
             📞 Buyurtma:
+
             <a href="tel:+998909627474">
                 +998 90 962 74 74
             </a>
@@ -144,8 +144,6 @@
     </div>
 
 
-
-    <!-- HERO IMAGE -->
 
     <div class="hero-visual">
 
@@ -249,7 +247,7 @@
 ======================================== -->
 
 <section
-    class="fruits-section"
+    class="section fruits-section"
     id="mevalar"
 >
 
@@ -270,9 +268,7 @@
         </div>
 
 
-        <button
-            onclick="showFruits()"
-        >
+        <button onclick="showFruits()">
             Barchasini ko‘rish →
         </button>
 
@@ -648,7 +644,6 @@
 
         </article>
 
-
     </div>
 
 </section>
@@ -660,7 +655,7 @@
 ======================================== -->
 
 <section
-    class="baskets-section"
+    class="section baskets-section"
     id="savatlar"
 >
 
@@ -1045,7 +1040,6 @@
 
         </article>
 
-
     </div>
 
 </section>
@@ -1053,11 +1047,11 @@
 
 
 <!-- ========================================
-     ABOUT
+     BIZ HAQIMIZDA
 ======================================== -->
 
 <section
-    class="about-section"
+    class="section about-section"
     id="biz-haqimizda"
 >
 
@@ -1129,11 +1123,11 @@
 
 
 <!-- ========================================
-     PROMO
+     PROMOKOD
 ======================================== -->
 
 <section
-    class="promo-section"
+    class="section promo-section"
     id="promo"
 >
 
@@ -1182,9 +1176,7 @@
         </div>
 
 
-        <div
-            id="promoResult"
-        ></div>
+        <div id="promoResult"></div>
 
 
         <div class="promo-code">
@@ -1222,15 +1214,11 @@
 
 <div
     class="cart-overlay"
-    id="cartOverlay"
     onclick="toggleCart()"
 ></div>
 
 
-<div
-    class="cart-panel"
-    id="cartPanel"
->
+<aside class="cart">
 
     <div class="cart-header">
 
@@ -1307,7 +1295,7 @@
 
     </div>
 
-</div>
+</aside>
 
 
 
@@ -1356,7 +1344,6 @@
 
 <script src="script.js"></script>
 
-</body>
 
+</body>
 </html>
-```
